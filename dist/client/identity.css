@@ -1,0 +1,27 @@
+:root{--display:"Times New Roman",Times,serif;--copy:Arial,Helvetica,sans-serif;--bronze:#906124;--edge:clamp(22px,6vw,122px);--space:clamp(44px,5.5vw,104px);--ease:.32s ease}
+body{font-family:var(--copy)}
+body :is(h1,h2,h3,summary,blockquote,.routes strong,.steps strong,.directory a:not(.line)){font-family:var(--display)}
+body :is(section,.checks,.work,.routes,.guide,.questions,.reach,.directory,.catalog,.qBlock,.metals,.cta){padding-inline:var(--edge)}
+body :is(.checks,.work,.routes,.guide,.questions,.reach,.directory,.qBlock,.metals){padding-block:var(--space)}
+body :is(section,.routes,.guide,.questions,.reach,.checks,.work,.catalog) small{color:var(--bronze);font:500 .75rem/1.5 var(--copy);letter-spacing:.18em}
+body :is(section,.routes,.guide,.questions,.reach,.checks,.work,.catalog) h2 em{color:var(--bronze)}
+body :is(section,.routes,.guide,.questions,.reach,.checks,.work,.catalog) p{line-height:1.68}
+body :is(section,.routes,.checks,.catalog,.work,.material) img{object-fit:cover;display:block}
+body :is(.gold,.outline,.line){font:500 .9rem/1.35 var(--copy);letter-spacing:.02em;transition:background-color var(--ease),color var(--ease),transform var(--ease)}
+body :is(.gold,.outline){border-radius:1px}
+body .line{padding-bottom:6px;border-bottom:1px solid #bc955d}
+body .line:hover{border-color:currentColor}
+body .sub .copy{margin-inline:var(--edge)}
+body .sub h1{line-height:1.02;text-wrap:balance}
+.about-us .leadership{background:#651321;color:var(--paper)}
+.about-us .leadership :is(small,.line,.role),.horizon :is(small,em,.line){color:var(--g)}
+.about-us .leadership p,.horizon p{color:#fff0db}
+.leadership .role{font-size:1rem;margin:-8px 0 26px}
+.about-us .leadership img{height:auto}
+.horizon{padding:var(--space) var(--edge);text-align:center;background:var(--red);color:var(--paper)}
+.horizon small{justify-content:center}
+.horizon small:before{display:none}
+.horizon p{max-width:65ch;margin:20px auto 0;line-height:1.7;font-size:1.1rem}
+.about-us .history img{object-position:60% center}
+@media(max-width:700px){body .sub .copy{max-width:88%}body .sub h1{font-size:clamp(41px,11vw,51px)}body .sub small{font-size:.75rem}body .sub{padding-bottom:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}

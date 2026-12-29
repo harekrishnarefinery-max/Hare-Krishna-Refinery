@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Enquiry inbox | Hare Krishna Refinery</title><link rel="stylesheet" href="style.css?v=6"><body><div class="work"><a href="index.html">Hare Krishna Refinery</a><h2>Enquiry inbox</h2><div id="list"></div><button class="line" hidden>Next page</button><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><a id="download" hidden>Download attachment</a></div><script>
+const list=document.querySelector('#list'),detail=document.querySelector('pre'),file=document.querySelector('#download'),next=document.querySelector('button')
+async function load(cursor=''){
+const page=await (await fetch('/api/inbox?cursor='+encodeURIComponent(cursor))).json()
+list.textContent=page.error||(!page.items?.length?'No requests yet.':'')
+next.hidden=!page.next;next.onclick=()=>load(page.next)
+for(const row of (page.items||[]).sort((a,b)=>b.date.localeCompare(a.date))){
+ const b=document.createElement('button');b.className='line';b.textContent=new Date(row.date).toLocaleString()+' · '+row.id
+ b.onclick=async()=>{const item=await (await fetch('/api/detail?id='+row.id)).json();detail.textContent=JSON.stringify(item,null,2);file.hidden=!item.attachment;file.href='/api/attachment?id='+row.id;detail.scrollIntoView()}
+ list.append(b,document.createElement('br'))
+}}
+load().catch(()=>list.textContent='Unable to load requests.')
+</script></body></html>

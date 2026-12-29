@@ -1,0 +1,11 @@
+#quickContact{position:fixed;z-index:20;right:max(22px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px}
+#quickContact>*{display:grid;place-items:center;border-radius:50%;box-shadow:0 4px 17px #23050442;transition:transform .25s}
+#quickContact>*:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #701424}
+#quickContact a{background:#17b95a;width:58px;height:58px;border:2px solid white}
+#quickContact .mini{width:78px;height:78px;position:relative;background:#52121b;border:2px solid #ffdb94;padding:2px}
+#quickContact video{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
+#quickContact .mini svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 4px #260000)}
+#quickContact .motion{position:absolute;right:-5px;top:-5px;background:#641221;color:#fff7db;border:1px solid #ffdfaa;font:14px Arial;width:26px;height:26px}
+@media(hover:hover){#quickContact>*:hover{transform:scale(1.07)}}
+.cinema .rail{right:max(9%,124px)}
+@media(max-width:760px){#quickContact{right:max(13px,env(safe-area-inset-right));bottom:calc(15px + env(safe-area-inset-bottom));gap:11px}#quickContact .mini{width:62px;height:62px}#quickContact a{width:50px;height:50px}#quickContact a svg{width:32px}.cinema .rail{right:auto;left:6%;width:auto;margin:0}.contact-us:has(form :focus) #quickContact,body:has(nav.open) #quickContact{visibility:hidden}footer{padding-bottom:150px}}

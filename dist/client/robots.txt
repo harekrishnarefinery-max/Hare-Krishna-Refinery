@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /inbox
+Disallow: /api/
+Sitemap: https://www.harekrishnarefinery.com/sitemap.xml

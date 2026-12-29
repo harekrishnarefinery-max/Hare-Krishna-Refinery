@@ -1,0 +1,8 @@
+{
+  "name": "hare-krishna-refinery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check worker.mjs && node --check dist/server/index.js"
+  }
+}
